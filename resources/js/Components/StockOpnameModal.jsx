@@ -23,8 +23,59 @@ function statusBadgeClass(status) {
         return 'bg-green-50 text-green-700';
     }
 
+    if (status.startsWith('Penambahan Stok')) {
+        return 'bg-blue-50 text-blue-700';
+    }
+
     return 'bg-red-50 text-red-700';
 }
+
+// digunakan untuk menentukan pilihan
+function getAllowedReasons(systemStock, physicalStock) {
+    const difference = Number(physicalStock) - Number(systemStock);
+
+    if (difference === 0) {
+        return [];
+    }
+
+    if (difference < 0) {
+        return ['hilang', 'terpakai', 'rusak'];
+    }
+
+    return ['penambahan stok'];
+}
+
+function isReasonAllowed(reason, allowedReasons) {
+    const value = String(reason.value).toLowerCase().trim();
+    const label = String(reason.label).toLowerCase().trim();
+
+    return allowedReasons.includes(value) || allowedReasons.includes(label);
+}
+
+// end
+
+// buat helper status stok
+function getStockStatus(systemStock, physicalStock, reason, reasons) {
+    const difference = Number(physicalStock) - Number(systemStock);
+
+    if (difference === 0) {
+        return 'Sesuai';
+    }
+
+    if (!reason) {
+        return difference < 0 ? `Kurang ${Math.abs(difference)} item` : `Lebih ${difference} item`;
+    }
+
+    const selectedReason = reasons.find((item) => String(item.value) === String(reason));
+
+    if (!selectedReason) {
+        return 'Belum dipilih';
+    }
+
+    return `${selectedReason.label} ${Math.abs(difference)}`;
+}
+
+// end
 
 export default function StockOpnameModal({
     open,
@@ -39,11 +90,10 @@ export default function StockOpnameModal({
     categories,
     setRows,
 }) {
+    console.log(rows);
     const [submitting, setSubmitting] = useState(false);
     const [errors, setErrors] = useState({});
     const [showCancelConfirmation, setShowCancelConfirmation] = useState(false);
-
-    console.log(stockOpname);
 
     // ---- Step 1 state ----
     // step 2 nya ada di parent (stockOpname/index.jsx)
@@ -122,7 +172,6 @@ export default function StockOpnameModal({
                 details: rows.map((row) => ({
                     id: row.id,
                     physical_stock: row.physical_stock,
-                    system_stock: row.physical_stock,
                     note: row.note,
                     discrepancy_reason: row.discrepancy_reason,
                 })),
@@ -292,14 +341,14 @@ export default function StockOpnameModal({
                                         const systemStock = Number(row.system_stock);
                                         const physicalStock = Number(row.physical_stock);
                                         const difference = physicalStock - systemStock;
+                                        const mismatch = difference !== 0;
 
-                                        const mismatch = Number(row.system_stock) !== Number(row.physical_stock);
-                                        const status =
-                                            difference === 0
-                                                ? 'Sesuai'
-                                                : difference < 0
-                                                  ? `Kurang ${Math.abs(difference)}`
-                                                  : `Lebih ${difference}`;
+                                        const status = getStockStatus(
+                                            row.system_stock,
+                                            row.physical_stock,
+                                            row.discrepancy_reason,
+                                            discrepancy_reasons,
+                                        );
                                         return (
                                             <TableRow key={row.id} className={mismatch ? 'bg-red-50/50' : ''}>
                                                 <TableCell>{(tools.page - 1) * tools.perPage + index + 1}</TableCell>
@@ -314,59 +363,87 @@ export default function StockOpnameModal({
                                                         value={row.physical_stock}
                                                         onChange={(e) => {
                                                             const newPhysicalStock = e.target.value;
-                                                            const newStatus =
-                                                                Number(newPhysicalStock) === Number(row.system_stock)
-                                                                    ? 'Sesuai'
-                                                                    : 'Tidak Sesuai';
 
-                                                            setRows((prev) =>
-                                                                prev.map((item) =>
-                                                                    item.id === row.id
-                                                                        ? {
-                                                                              ...item,
-                                                                              physical_stock: newPhysicalStock,
-                                                                              discrepancy_reason:
-                                                                                  newStatus === 'Sesuai'
-                                                                                      ? ''
-                                                                                      : item.discrepancy_reason,
-                                                                          }
-                                                                        : item,
-                                                                ),
+                                                            const allowedReasons = getAllowedReasons(
+                                                                row.system_stock,
+                                                                newPhysicalStock,
                                                             );
+
+                                                            const currentReason = discrepancy_reasons.find(
+                                                                (reason) =>
+                                                                    String(reason.value) ===
+                                                                    String(row.discrepancy_reason),
+                                                            );
+
+                                                            const keepReason =
+                                                                currentReason &&
+                                                                isReasonAllowed(currentReason, allowedReasons);
+
+                                                            updateRow(row.id, 'physical_stock', newPhysicalStock);
+
+                                                            if (!keepReason) {
+                                                                updateRow(row.id, 'discrepancy_reason', '');
+                                                            }
                                                         }}
                                                     />
                                                 </TableCell>
                                                 <TableCell>
                                                     <span
                                                         className={`rounded-full px-2 py-0.5 text-xs ${statusBadgeClass(
-                                                            status,
+                                                            status === 'Sesuai' ? 'Sesuai' : 'Tidak Sesuai',
                                                         )}`}
                                                     >
                                                         {status}
                                                     </span>
                                                 </TableCell>
                                                 <TableCell>
-                                                    <Select
-                                                        disabled={status == 'Sesuai'}
-                                                        value={
-                                                            status === 'Sesuai' ? '' : (row.discrepancy_reason ?? '')
-                                                        }
-                                                        onValueChange={(value) =>
-                                                            updateRow(row.id, 'discrepancy_reason', value)
-                                                        }
-                                                    >
-                                                        <SelectTrigger className="xl:w-fit">
-                                                            <SelectValue placeholder="Pilih Alasan" />
-                                                        </SelectTrigger>
+                                                    {(() => {
+                                                        const allowedReasons = getAllowedReasons(
+                                                            row.system_stock,
+                                                            row.physical_stock,
+                                                        );
 
-                                                        <SelectContent>
-                                                            {discrepancy_reasons.map((reason, i) => (
-                                                                <SelectItem key={i} value={String(reason.value)}>
-                                                                    {reason.label}
-                                                                </SelectItem>
-                                                            ))}
-                                                        </SelectContent>
-                                                    </Select>
+                                                        const isDisabled = allowedReasons.length === 0;
+
+                                                        return (
+                                                            <Select
+                                                                disabled={isDisabled}
+                                                                value={isDisabled ? '' : (row.discrepancy_reason ?? '')}
+                                                                onValueChange={(value) =>
+                                                                    updateRow(row.id, 'discrepancy_reason', value)
+                                                                }
+                                                            >
+                                                                <SelectTrigger className="xl:w-fit">
+                                                                    <SelectValue
+                                                                        placeholder={
+                                                                            isDisabled
+                                                                                ? 'Tidak ada selisih'
+                                                                                : 'Pilih Alasan'
+                                                                        }
+                                                                    />
+                                                                </SelectTrigger>
+
+                                                                <SelectContent>
+                                                                    {discrepancy_reasons.map((reason, i) => {
+                                                                        const allowed = isReasonAllowed(
+                                                                            reason,
+                                                                            allowedReasons,
+                                                                        );
+
+                                                                        return (
+                                                                            <SelectItem
+                                                                                key={i}
+                                                                                value={String(reason.value)}
+                                                                                disabled={!allowed}
+                                                                            >
+                                                                                {reason.label}
+                                                                            </SelectItem>
+                                                                        );
+                                                                    })}
+                                                                </SelectContent>
+                                                            </Select>
+                                                        );
+                                                    })()}
                                                 </TableCell>
                                                 <TableCell>
                                                     <Input

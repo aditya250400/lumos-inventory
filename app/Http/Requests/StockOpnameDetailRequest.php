@@ -43,7 +43,7 @@ class StockOpnameDetailRequest extends FormRequest
                     'Terpakai',
                     'Hilang',
                     'Rusak',
-                    'Stok Baru',
+                    'Penambahan Stok',
                 ]),
             ],
 

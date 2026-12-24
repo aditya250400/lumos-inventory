@@ -7,7 +7,7 @@ enum DiscrepancyReasonEnum: string
     case USED = 'Terpakai';
     case LOST = 'Hilang';
     case DAMAGE = 'Rusak';
-    case NEWSTOCK = 'Stok Baru';
+    case NEWSTOCK = 'Penambahan Stok';
 
     public static function options()
     {
