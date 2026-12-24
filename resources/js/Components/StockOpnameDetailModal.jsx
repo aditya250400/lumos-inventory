@@ -13,9 +13,14 @@ import { IconDownload, IconFilter, IconPdf, IconPrinter } from '@tabler/icons-re
 import { useEffect, useState } from 'react';
 import ToolStatusBadge from './ToolStatusBadge';
 import ClientPagination, { useClientPagination } from './ClientPagination';
+import { IconPhoto, IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 
 export default function StockOpnameDetailModal({ open, onOpenChange, stockOpname }) {
     const [showDifferencesOnly, setShowDifferencesOnly] = useState(false);
+
+    //untuk image modal
+    const [selectedImage, setSelectedImage] = useState(null);
+    const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
     const allDetails = stockOpname?.details ?? [];
 
@@ -47,6 +52,31 @@ export default function StockOpnameDetailModal({ open, onOpenChange, stockOpname
         : '-';
 
     const differenceCount = differenceDetails.length;
+
+    // image preview
+    const openImageViewer = (detail) => {
+        const images = detail.images ?? [];
+
+        if (!images.length) return;
+
+        setSelectedImage({
+            images,
+            toolName: detail.tool_name,
+        });
+
+        const primaryIndex = images.findIndex((image) => image.is_primary);
+
+        setSelectedImageIndex(primaryIndex >= 0 ? primaryIndex : 0);
+    };
+
+    // image navigation
+    const showPreviousImage = () => {
+        setSelectedImageIndex((current) => (current === 0 ? selectedImage.images.length - 1 : current - 1));
+    };
+
+    const showNextImage = () => {
+        setSelectedImageIndex((current) => (current === selectedImage.images.length - 1 ? 0 : current + 1));
+    };
 
     return (
         <Dialog
@@ -139,6 +169,7 @@ export default function StockOpnameDetailModal({ open, onOpenChange, stockOpname
                         <TableHeader>
                             <TableRow>
                                 <TableHead className="px-4">No</TableHead>
+                                <TableHead>Foto</TableHead>
                                 <TableHead>Kode Tool</TableHead>
                                 <TableHead>Nama Tool</TableHead>
                                 <TableHead className="text-center">Stok Sistem</TableHead>
@@ -165,6 +196,33 @@ export default function StockOpnameDetailModal({ open, onOpenChange, stockOpname
                                     return (
                                         <TableRow key={detail.id}>
                                             <TableCell className="px-4">{pagination.from + index}</TableCell>
+                                            <TableCell>
+                                                {(() => {
+                                                    const images = detail.images ?? [];
+
+                                                    const primaryImage =
+                                                        images.find((image) => image.is_primary) ?? images[0];
+
+                                                    return primaryImage ? (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => openImageViewer(detail)}
+                                                            className="group size-14 overflow-hidden rounded-lg border bg-muted"
+                                                            title="Klik untuk melihat detail foto"
+                                                        >
+                                                            <img
+                                                                src={primaryImage.url}
+                                                                alt={detail.tool_name}
+                                                                className="size-full object-cover transition group-hover:scale-105"
+                                                            />
+                                                        </button>
+                                                    ) : (
+                                                        <div className="flex size-14 items-center justify-center rounded-lg bg-muted">
+                                                            <IconPhoto className="size-6 text-muted-foreground" />
+                                                        </div>
+                                                    );
+                                                })()}
+                                            </TableCell>
 
                                             <TableCell className="font-medium">{detail.tool_code}</TableCell>
 
@@ -215,6 +273,61 @@ export default function StockOpnameDetailModal({ open, onOpenChange, stockOpname
                     </Button>
                 </DialogFooter>
             </DialogContent>
+
+            {/* // image preview */}
+            <Dialog
+                open={!!selectedImage}
+                onOpenChange={(open) => {
+                    if (!open) setSelectedImage(null);
+                }}
+            >
+                <DialogContent
+                    showCloseButton={false}
+                    className="max-h-[95vh] max-w-[95vw] border-0 bg-transparent p-0 shadow-none"
+                >
+                    {selectedImage && (
+                        <div className="relative flex h-[85vh] w-full items-center justify-center">
+                            <img
+                                src={selectedImage.images[selectedImageIndex]?.url}
+                                alt={selectedImage.toolName}
+                                className="max-h-[85vh] max-w-[85vw] rounded-lg object-contain"
+                            />
+
+                            {selectedImage.images.length > 1 && (
+                                <>
+                                    <button
+                                        type="button"
+                                        onClick={showPreviousImage}
+                                        className="absolute left-3 flex size-11 items-center justify-center rounded-full bg-black/60 text-white"
+                                    >
+                                        <IconChevronLeft className="size-6" />
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={showNextImage}
+                                        className="absolute right-3 flex size-11 items-center justify-center rounded-full bg-black/60 text-white"
+                                    >
+                                        <IconChevronRight className="size-6" />
+                                    </button>
+
+                                    <div className="absolute bottom-4 rounded-full bg-black/70 px-3 py-1 text-sm text-white">
+                                        {selectedImageIndex + 1} / {selectedImage.images.length}
+                                    </div>
+                                </>
+                            )}
+
+                            <button
+                                type="button"
+                                onClick={() => setSelectedImage(null)}
+                                className="absolute right-3 top-3 size-9 rounded-full bg-black/70 text-xl text-white"
+                            >
+                                ×
+                            </button>
+                        </div>
+                    )}
+                </DialogContent>
+            </Dialog>
         </Dialog>
     );
 }

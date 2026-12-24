@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Enums\StockOpnameEnum;
 use App\Models\StockOpname;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
@@ -44,6 +45,7 @@ class StockOpnameReportExport implements
     {
         $this->stockOpnames = StockOpname::query()
             ->filters($this->filters)
+            ->where('status', StockOpnameEnum::DONE->value)
             ->when(
                 $this->locationIds,
                 fn($q) => $q->whereIn('location_id', $this->locationIds)

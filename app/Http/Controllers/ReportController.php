@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\DiscrepancyReasonEnum;
 use App\Enums\InventoryTypeEnum;
+use App\Enums\StockOpnameEnum;
 use App\Enums\ToolEnum;
 use App\Exports\StockOpnameReportExport;
 use App\Exports\ToolsReportExport;
@@ -97,6 +98,7 @@ class ReportController extends Controller
 
         $stockOpnames = StockOpname::query()
             ->when($locationIds, fn($q) => $q->whereIn('location_id', $locationIds))
+            ->where('status', StockOpnameEnum::DONE->value)
             ->filters(request()->only([
                 'location',
                 'created_by',
@@ -177,6 +179,7 @@ class ReportController extends Controller
         $locationIds = $this->resolveLocationIds($request->input('location'));
 
         $stockOpnames = StockOpname::query()
+            ->where('status', StockOpnameEnum::DONE->value)
             ->when($locationIds, fn($q) => $q->whereIn('location_id', $locationIds))
             ->when($request->input('date_from'), fn($q, $v) => $q->whereDate('created_at', '>=', $v))
             ->when($request->input('date_to'), fn($q, $v) => $q->whereDate('created_at', '<=', $v))

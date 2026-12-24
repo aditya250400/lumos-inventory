@@ -35,7 +35,7 @@ class StockOpnameController extends Controller
                 'category',
             ]))
             ->sorting(request()->only(['field', 'direction']))
-            ->with(['createdBy', 'location', 'details.tool', 'category'])
+            ->with(['createdBy', 'location', 'details.tool.images', 'category'])
             ->latest('created_at')
             ->paginate(request()->input('load', 50));
 
@@ -161,7 +161,7 @@ class StockOpnameController extends Controller
             return $stockOpname;
         });
 
-        $stockOpname->load(['details.tool', 'location', 'createdBy', 'category']);
+        $stockOpname->load(['details.tool.images', 'location', 'createdBy', 'category']);
 
         return response()->json([
             'stock_opname' => new StockOpnameDetailIndexResource($stockOpname),

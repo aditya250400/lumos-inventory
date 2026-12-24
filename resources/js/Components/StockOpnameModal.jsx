@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/Components/ui/table';
 import { Textarea } from '@/Components/ui/textarea';
 import { router } from '@inertiajs/react';
+import { IconPhoto, IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
@@ -90,10 +91,13 @@ export default function StockOpnameModal({
     categories,
     setRows,
 }) {
-    console.log(rows);
     const [submitting, setSubmitting] = useState(false);
     const [errors, setErrors] = useState({});
     const [showCancelConfirmation, setShowCancelConfirmation] = useState(false);
+
+    //untuk image modal
+    const [selectedImage, setSelectedImage] = useState(null);
+    const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
     // ---- Step 1 state ----
     // step 2 nya ada di parent (stockOpname/index.jsx)
@@ -212,6 +216,34 @@ export default function StockOpnameModal({
         );
     };
 
+    // image preview
+    const openImageViewer = (row) => {
+        const images = row.images ?? [];
+
+        if (!images.length) return;
+
+        setSelectedImage({
+            images,
+            toolName: row.tool_name,
+        });
+
+        setSelectedImageIndex(
+            Math.max(
+                0,
+                images.findIndex((image) => image.is_primary),
+            ),
+        );
+    };
+
+    // image navigation
+    const showPreviousImage = () => {
+        setSelectedImageIndex((current) => (current === 0 ? selectedImage.images.length - 1 : current - 1));
+    };
+
+    const showNextImage = () => {
+        setSelectedImageIndex((current) => (current === selectedImage.images.length - 1 ? 0 : current + 1));
+    };
+
     const differenceCount = rows.filter((r) => Number(r.system_stock) !== Number(r.physical_stock)).length;
 
     return (
@@ -327,6 +359,7 @@ export default function StockOpnameModal({
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead>No</TableHead>
+                                        <TableHead>Foto</TableHead>
                                         <TableHead>Kode</TableHead>
                                         <TableHead>Nama Tool</TableHead>
                                         <TableHead>Stok Sistem</TableHead>
@@ -352,6 +385,32 @@ export default function StockOpnameModal({
                                         return (
                                             <TableRow key={row.id} className={mismatch ? 'bg-red-50/50' : ''}>
                                                 <TableCell>{(tools.page - 1) * tools.perPage + index + 1}</TableCell>
+                                                <TableCell>
+                                                    {(() => {
+                                                        const images = row.images ?? [];
+                                                        const primaryImage =
+                                                            images.find((image) => image.is_primary) ?? images[0];
+
+                                                        return primaryImage ? (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => openImageViewer(row)}
+                                                                className="group size-14 overflow-hidden rounded-lg border bg-muted"
+                                                                title="Klik untuk melihat detail foto"
+                                                            >
+                                                                <img
+                                                                    src={primaryImage.url}
+                                                                    alt={row.tool_name}
+                                                                    className="size-full object-cover transition group-hover:scale-105"
+                                                                />
+                                                            </button>
+                                                        ) : (
+                                                            <div className="flex size-14 items-center justify-center rounded-lg bg-muted">
+                                                                <IconPhoto className="size-6 text-muted-foreground" />
+                                                            </div>
+                                                        );
+                                                    })()}
+                                                </TableCell>
                                                 <TableCell>{row.tool_code}</TableCell>
                                                 <TableCell>{row.tool_name}</TableCell>
                                                 <TableCell>{row.system_stock}</TableCell>
@@ -512,6 +571,61 @@ export default function StockOpnameModal({
                             Ya, Batalkan
                         </Button>
                     </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            {/* // image preview */}
+            <Dialog
+                open={!!selectedImage}
+                onOpenChange={(open) => {
+                    if (!open) setSelectedImage(null);
+                }}
+            >
+                <DialogContent
+                    showCloseButton={false}
+                    className="max-h-[95vh] max-w-[95vw] border-0 bg-transparent p-0 shadow-none"
+                >
+                    {selectedImage && (
+                        <div className="relative flex h-[85vh] w-full items-center justify-center">
+                            <img
+                                src={selectedImage.images[selectedImageIndex]?.url}
+                                alt={selectedImage.toolName}
+                                className="max-h-[85vh] max-w-[85vw] rounded-lg object-contain"
+                            />
+
+                            {selectedImage.images.length > 1 && (
+                                <>
+                                    <button
+                                        type="button"
+                                        onClick={showPreviousImage}
+                                        className="absolute left-3 flex size-11 items-center justify-center rounded-full bg-black/60 text-white"
+                                    >
+                                        <IconChevronLeft className="size-6" />
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={showNextImage}
+                                        className="absolute right-3 flex size-11 items-center justify-center rounded-full bg-black/60 text-white"
+                                    >
+                                        <IconChevronRight className="size-6" />
+                                    </button>
+
+                                    <div className="absolute bottom-4 rounded-full bg-black/70 px-3 py-1 text-sm text-white">
+                                        {selectedImageIndex + 1} / {selectedImage.images.length}
+                                    </div>
+                                </>
+                            )}
+
+                            <button
+                                type="button"
+                                onClick={() => setSelectedImage(null)}
+                                className="absolute right-3 top-3 size-9 rounded-full bg-black/70 text-xl text-white"
+                            >
+                                ×
+                            </button>
+                        </div>
+                    )}
                 </DialogContent>
             </Dialog>
         </Dialog>

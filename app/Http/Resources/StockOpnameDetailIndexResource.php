@@ -42,6 +42,11 @@ class StockOpnameDetailIndexResource extends JsonResource
                 'status' => $detail->status,
                 'discrepancy_reason' => $detail->discrepancy_reason,
                 'note' => $detail->note,
+                'images' => $detail->tool->images->map(fn($image) => [
+                    'id' => $image->id,
+                    'url' => asset('storage/' . $image->name),
+                    'is_primary' => (bool) $image->is_primary,
+                ]),
             ])),
         ];
     }
