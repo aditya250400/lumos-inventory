@@ -10,9 +10,15 @@ import {
 } from '@/Components/ui/dropdown-menu';
 import hasAnyPermissions, { deleteAction } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
-import { IconDotsVertical, IconEye, IconPencil, IconPhoto, IconTrash } from '@tabler/icons-react';
+import { IconDotsVertical, IconEye, IconPencil, IconPhoto, IconPrinter, IconTrash } from '@tabler/icons-react';
 
 export default function ToolCard({ tool, auth, onEditTrigger, onDetailTrigger }) {
+    const handlePrintLabel = () => {
+        if (!tool) return;
+
+        window.open(route('tools.label-pdf', tool.tool_code), '_blank');
+    };
+
     return (
         <Card className="overflow-hidden py-0">
             {/* Image */}
@@ -51,6 +57,10 @@ export default function ToolCard({ tool, auth, onEditTrigger, onDetailTrigger })
                                         Lihat Detail
                                     </DropdownMenuItem>
                                 )} */}
+                                <DropdownMenuItem onSelect={() => handlePrintLabel()}>
+                                    <IconPrinter className="mr-2 size-4" />
+                                    Cetak Label
+                                </DropdownMenuItem>
                                 {hasAnyPermissions(auth.permissions, ['tools.update']) && (
                                     <DropdownMenuItem onSelect={() => onEditTrigger(tool)}>
                                         <IconPencil className="mr-2 size-4" />
@@ -94,6 +104,15 @@ export default function ToolCard({ tool, auth, onEditTrigger, onDetailTrigger })
                     </Link>
 
                     <span className="shrink-0 font-medium">Stok {tool.stock}</span>
+                </div>
+                <div className="mt-2 flex items-center justify-between gap-2 text-sm">
+                    <span className="shrink-0 truncate font-medium">
+                        {tool?.location
+                            ? tool?.location.parent?.name
+                                ? `${tool?.location.name} (${tool?.location.parent.name})`
+                                : tool?.location.name
+                            : '-'}
+                    </span>
                 </div>
             </CardContent>
         </Card>
