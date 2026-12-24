@@ -142,16 +142,15 @@ class ReportController extends Controller
         $locationIds = $this->resolveLocationIds($request->input('location'));
         $filters = $request->only(['category', 'status', 'inventory_type', 'used_by']);
 
+
         $base = Tool::query()
             ->filters($filters)
-            ->when($locationIds, fn($q) => $q->whereIn('location_id', $locationIds))
-            ->when($request->input('category_id'), fn($q, $v) => $q->where('category_id', $v));
+            ->when($locationIds, fn($q) => $q->whereIn('location_id', $locationIds));
 
         return Excel::download(
             new ToolsReportExport(
                 $locationIds,
                 $filters,
-                $request->input('category_id'),
                 $this->buildFilterToolLabels($request),
                 (clone $base)->count(),
                 (int) (clone $base)->sum('stock'),
@@ -221,8 +220,8 @@ class ReportController extends Controller
             ? Location::where('slug', $request->input('location'))->first()
             : null;
 
-        $category = $request->input('category_id')
-            ? Category::find($request->input('category_id'))
+        $category = $request->input('category')
+            ? Category::where('slug', $request->input('category'))->first()
             : null;
 
         $usedBy = $request->input('used_by')

@@ -119,7 +119,7 @@ export default function ToolsTable({
                         {/* Dynamic attributes */}
                         {dynamicColumns.map((column) => (
                             <TableCell key={column} className="bg-blue-50/50">
-                                {tool.attributes?.find((col) => col.field_name == column).value ?? '-'}
+                                {tool.attributes?.find((col) => col.field_name == column)?.value ?? '-'}
                             </TableCell>
                         ))}
 

@@ -80,8 +80,10 @@ class CategoryController extends Controller
                 'images',
                 'attributeValues.attribute',
                 'usedBy',
-                'category'
+                'category',
+                'accessories',
             ])
+            ->latest()
             ->paginate(request()->load ?? 10);
 
         // Definisi attribute per kategori biasanya sedikit -> ambil semua (gak usah dipaginasi),

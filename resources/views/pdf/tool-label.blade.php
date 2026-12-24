@@ -133,6 +133,10 @@ $locationName = $tool->location
                 <td class="key">Digunakan</td>
                 <td>: {{ $tool->usedBy?->name ?? 'Semua Staff' }}</td>
             </tr>
+            <tr>
+                <td class="key">Stok</td>
+                <td>: {{ $tool->stock }}</td>
+            </tr>
             @if ($tool->status === 'Rusak')
             <tr>
                 <td class="key">Status</td>

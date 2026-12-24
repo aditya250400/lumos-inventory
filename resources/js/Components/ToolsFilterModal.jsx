@@ -25,7 +25,6 @@ export default function ToolsFilterModal({
     state,
 }) {
     const [open, setOpen] = useState(false);
-
     const [filters, setFilters] = useState({
         category: '',
         location: '',

@@ -156,6 +156,7 @@ class LocationController extends Controller
                 // 1. Buat lokasi induk dulu
                 $location = Location::create([
                     'name' => $request['name'],
+                    'slug' => Location::generateSlug($request['name']),
                     'parent_id' => null,
                     'user_id' => null,
                 ]);
@@ -164,6 +165,7 @@ class LocationController extends Controller
                 foreach ($request['sub_locations'] ?? [] as $sub) {
                     Location::create([
                         'name' => $sub['name'],
+                        'slug' => Location::generateSlug($sub['name'], $location->id),
                         'parent_id' => $location->id,
                         'user_id' => ($sub['has_owner'] ?? false) ? $sub['user_id'] : null,
                     ]);
@@ -186,6 +188,7 @@ class LocationController extends Controller
                 // 1. Update lokasi induknya sendiri
                 $location->update([
                     'name' => $request['name'],
+                    'slug' => Location::generateSlug($request['name']),
                 ]);
 
                 $incomingSubs = collect($request['sub_locations'] ?? []);
@@ -217,6 +220,7 @@ class LocationController extends Controller
                 foreach ($incomingSubs as $sub) {
                     $payload = [
                         'name' => $sub['name'],
+                        'slug' => Location::generateSlug($sub['name'], $location->id),
                         'parent_id' => $location->id,
                         'user_id' => ($sub['has_owner'] ?? false) ? $sub['user_id'] : null,
                     ];

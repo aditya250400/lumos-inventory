@@ -39,7 +39,6 @@ class ToolsReportExport implements
     public function __construct(
         private readonly ?array $locationIds,
         private readonly array $filters,
-        private readonly ?string $categoryId,
         private readonly array $filterLabels,
         private readonly int $totalTools,
         private readonly int $totalStock,
@@ -47,16 +46,13 @@ class ToolsReportExport implements
 
     public function collection()
     {
-        return Tool::query()
+        $tools = Tool::query()
             ->filters($this->filters)
             ->when(
                 $this->locationIds,
                 fn($q) => $q->whereIn('location_id', $this->locationIds)
             )
-            ->when(
-                $this->categoryId,
-                fn($q, $v) => $q->where('category_id', $v)
-            )
+
             ->with([
                 'category',
                 'location.parent',
@@ -64,6 +60,8 @@ class ToolsReportExport implements
             ])
             ->orderBy('name')
             ->get();
+
+        return $tools;
     }
 
     public function headings(): array
