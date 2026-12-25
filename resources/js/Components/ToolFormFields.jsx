@@ -3,7 +3,7 @@ import { Label } from '@/Components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Components/ui/select';
 import { Textarea } from '@/Components/ui/textarea';
 import { Dialog, DialogContent, DialogTitle } from '@/Components/ui/dialog';
-import { IconCamera, IconPhoto, IconPlus, IconStar, IconTrash } from '@tabler/icons-react';
+import { IconCamera, IconPhoto, IconPlus, IconStar, IconTrash, IconLoader2 } from '@tabler/icons-react';
 import { useRef, useState } from 'react';
 import { compressImage } from '@/lib/compressImage';
 import { toast } from 'sonner';
@@ -29,6 +29,10 @@ export default function ToolFormFields({
     onSetPrimaryImage,
 }) {
     const [selectedImage, setSelectedImage] = useState(null);
+
+    // untuk loading upload foto
+    const [isProcessingImages, setIsProcessingImages] = useState(false);
+    const [processingCount, setProcessingCount] = useState(0);
 
     // Input file tersembunyi: satu untuk galeri, satu untuk kamera
     const galleryInputRef = useRef(null);
@@ -70,7 +74,10 @@ export default function ToolFormFields({
         // Reset input supaya file yang sama bisa dipilih lagi
         e.target.value = '';
 
-        if (files.length === 0) {
+        if (files.length === 0) return;
+
+        if (isProcessingImages) {
+            toast.warning('Sedang memproses foto. Tunggu sebentar.');
             return;
         }
 
@@ -79,12 +86,13 @@ export default function ToolFormFields({
 
         if (invalidFiles.length > 0) {
             toast.error('File tidak valid. Hanya file gambar yang diperbolehkan.');
-
             return;
         }
 
-        // Compress image
         try {
+            setIsProcessingImages(true);
+            setProcessingCount(files.length);
+
             const compressedFiles = await Promise.all(
                 files.map((file) =>
                     compressImage(file, {
@@ -97,10 +105,15 @@ export default function ToolFormFields({
             );
 
             onAddImages(compressedFiles);
+
+            toast.success(`${compressedFiles.length} foto berhasil diproses.`);
         } catch (error) {
             console.error('Gagal compress gambar:', error);
 
             toast.error('Gagal memproses gambar. Silakan coba lagi.');
+        } finally {
+            setIsProcessingImages(false);
+            setProcessingCount(0);
         }
     };
 
@@ -428,8 +441,9 @@ export default function ToolFormFields({
                             {/* Tombol Galeri */}
                             <button
                                 type="button"
+                                disabled={isProcessingImages}
                                 onClick={() => galleryInputRef.current?.click()}
-                                className="flex size-24 flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed text-muted-foreground hover:bg-muted/40"
+                                className="flex size-24 flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed text-muted-foreground transition hover:bg-muted/40 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <IconPhoto className="size-6" />
                                 <span className="text-xs">Galeri</span>
@@ -438,12 +452,30 @@ export default function ToolFormFields({
                             {/* Tombol Kamera */}
                             <button
                                 type="button"
+                                disabled={isProcessingImages}
                                 onClick={() => cameraInputRef.current?.click()}
-                                className="flex size-24 flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed text-muted-foreground hover:bg-muted/40"
+                                className="flex size-24 flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed text-muted-foreground transition hover:bg-muted/40 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <IconCamera className="size-6" />
                                 <span className="text-xs">Kamera</span>
                             </button>
+
+                            {/* Loading proses foto */}
+                            {isProcessingImages && (
+                                <div className="flex w-full items-center gap-3 rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-900 dark:bg-blue-950">
+                                    <IconLoader2 className="size-6 animate-spin text-blue-600" />
+
+                                    <div className="flex-1">
+                                        <p className="text-sm font-semibold text-blue-700 dark:text-blue-300">
+                                            Sedang memproses foto...
+                                        </p>
+
+                                        <p className="text-xs text-blue-600 dark:text-blue-400">
+                                            Mengompres {processingCount} foto. Mohon tunggu sebentar.
+                                        </p>
+                                    </div>
+                                </div>
+                            )}
 
                             {/* Input tersembunyi: galeri (boleh banyak foto) */}
                             <input
