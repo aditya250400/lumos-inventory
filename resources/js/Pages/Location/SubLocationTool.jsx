@@ -171,6 +171,7 @@ export default function SubLocationTool({
                                         setParams((prev) => ({
                                             ...prev,
                                             search: e.target.value,
+                                            page: 1,
                                         }))
                                     }
                                 />

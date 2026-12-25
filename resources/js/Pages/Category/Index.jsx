@@ -79,7 +79,9 @@ export default function Index(props) {
                                     className="w-full lg:w-1/4"
                                     placeholder="search"
                                     value={params?.search}
-                                    onChange={(e) => setParams((prev) => ({ ...prev, search: e.target.value }))}
+                                    onChange={(e) =>
+                                        setParams((prev) => ({ ...prev, search: e.target.value, page: 1 }))
+                                    }
                                 />
                                 <Select value={params?.load} onValueChange={(e) => setParams({ ...params, load: e })}>
                                     <SelectTrigger className="w-full lg:w-24">
