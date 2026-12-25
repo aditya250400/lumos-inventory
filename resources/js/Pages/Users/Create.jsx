@@ -131,7 +131,13 @@ export default function Create(props) {
                                 </div>
                             </div>
                             <div className="mt-8 flex flex-col gap-2 lg:flex-row lg:justify-end">
-                                <Button type="button" variant="ghost" size="xl" onClick={onHandleReset}>
+                                <Button
+                                    disabled={processing}
+                                    type="button"
+                                    variant="ghost"
+                                    size="xl"
+                                    onClick={onHandleReset}
+                                >
                                     Reset
                                 </Button>
                                 <Button type="submit" variant="blue" size="xl" disabled={processing}>

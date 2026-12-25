@@ -178,7 +178,12 @@ export default function EditCategoryModal({ open, onOpenChange, category, method
 
                     {/* Footer */}
                     <DialogFooter>
-                        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+                        <Button
+                            type="button"
+                            disabled={processing}
+                            variant="outline"
+                            onClick={() => onOpenChange(false)}
+                        >
                             Batal
                         </Button>
 

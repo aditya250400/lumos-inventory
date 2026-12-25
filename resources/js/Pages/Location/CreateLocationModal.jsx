@@ -223,7 +223,12 @@ export default function CreateLocationModal({ open, onOpenChange, users, action,
 
                     {/* Footer */}
                     <DialogFooter>
-                        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+                        <Button
+                            type="button"
+                            disabled={processing}
+                            variant="outline"
+                            onClick={() => onOpenChange(false)}
+                        >
                             Batal
                         </Button>
 

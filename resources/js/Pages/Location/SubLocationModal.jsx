@@ -128,7 +128,12 @@ export default function SubLocationModal({ open, onOpenChange, subLocation, user
                     </div>
 
                     <DialogFooter>
-                        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+                        <Button
+                            disabled={processing}
+                            type="button"
+                            variant="outline"
+                            onClick={() => onOpenChange(false)}
+                        >
                             Batal
                         </Button>
                         <Button type="submit" variant="blue" disabled={processing}>

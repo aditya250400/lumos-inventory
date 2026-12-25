@@ -77,7 +77,12 @@ export default function AttributeModal({ open, onOpenChange, attribute, category
                     </div>
 
                     <DialogFooter>
-                        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+                        <Button
+                            type="button"
+                            disabled={processing}
+                            variant="outline"
+                            onClick={() => onOpenChange(false)}
+                        >
                             Batal
                         </Button>
                         <Button type="submit" variant="blue" disabled={processing}>

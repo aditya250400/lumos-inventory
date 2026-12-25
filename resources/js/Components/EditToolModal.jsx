@@ -462,7 +462,7 @@ export default function EditToolModal({
                         </div>
 
                         <DialogFooter>
-                            <Button type="button" variant="outline" onClick={handleCancelClick}>
+                            <Button type="button" variant="outline" disabled={processing} onClick={handleCancelClick}>
                                 Batal
                             </Button>
 
