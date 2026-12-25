@@ -192,8 +192,7 @@ function ToolList({ tools, dateKey, empty }) {
                             {tool.name}
                         </Link>
                         <p className="truncate text-xs text-slate-500">
-                            {tool.tool_code} · {tool.category_name ?? 'Tanpa kategori'} ·{' '}
-                            {tool.location_name ?? 'Tanpa lokasi'}
+                            {tool.tool_code} · {tool.location_name ?? 'Tanpa lokasi'}
                         </p>
                     </div>
                     <div className="shrink-0 text-right">
