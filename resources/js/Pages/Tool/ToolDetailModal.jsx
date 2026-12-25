@@ -1,6 +1,6 @@
 import ClientPagination, { useClientPagination } from '@/Components/ClientPagination';
 import { Button } from '@/Components/ui/button';
-import { Card, CardContent } from '@/Components/ui/card';
+import { Card, CardContent, CardTitle } from '@/Components/ui/card';
 import { Dialog, DialogContent, DialogTitle } from '@/Components/ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/Components/ui/table';
 import { formatDateIndo } from '@/lib/utils';
@@ -160,16 +160,17 @@ export default function ToolDetailModal({ open, onOpenChange, tool }) {
     return (
         <>
             <Dialog open={open} onOpenChange={onOpenChange}>
-                <DialogContent className="max-h-[95vh] max-w-7xl overflow-y-auto">
-                    <div className="flex w-full flex-col">
+                <DialogContent className="max-h-[95dvh] w-[calc(100%-1rem)] max-w-7xl overflow-y-auto overflow-x-hidden p-4 sm:p-6">
+                    <div className="flex w-full min-w-0 flex-col">
                         {/* =================================================
                     HEADER
                 ================================================== */}
 
-                        <div className="mb-4 flex flex-col items-start justify-between gap-y-3 lg:flex-row lg:items-center">
-                            <div className="w-full">
-                                <div className="flex items-center justify-between">
-                                    <h1 className="text-2xl font-bold">{tool?.name}</h1>
+                        <div className="mb-4 flex min-w-0 flex-col items-start justify-between gap-3 lg:flex-row lg:items-center">
+                            <div className="w-full min-w-0">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <h1 className="min-w-0 break-words text-xl font-bold sm:text-2xl">{tool?.name}</h1>
+
                                     <Button
                                         onClick={handlePrintLabel}
                                         className="hidden lg:mr-5 lg:inline-flex"
@@ -183,11 +184,11 @@ export default function ToolDetailModal({ open, onOpenChange, tool }) {
 
                                 <div className="mt-2 flex flex-wrap gap-2">
                                     <Badge>{tool?.tool_code}</Badge>
-
                                     <Badge>{tool?.inventory_type === 'internal' ? 'Internal' : 'Eksternal'}</Badge>
-
                                     <Badge>{tool?.status}</Badge>
-                                    <Badge>{`${tool?.accessories_count > 0 ? tool?.accessories_count : 'Tidak ada'} kelengkapan`}</Badge>
+                                    <Badge>
+                                        {`${tool?.accessories_count > 0 ? tool?.accessories_count : 'Tidak ada'} kelengkapan`}
+                                    </Badge>
                                 </div>
 
                                 <Button onClick={handlePrintLabel} className="mt-3 lg:hidden" size="sm" variant="blue">
@@ -201,7 +202,7 @@ export default function ToolDetailModal({ open, onOpenChange, tool }) {
                     MAIN CONTENT
                 ================================================== */}
 
-                        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                        <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
                             {/* =================================================
                         FOTO
                     ================================================== */}
@@ -304,8 +305,8 @@ export default function ToolDetailModal({ open, onOpenChange, tool }) {
                         INFO KANAN
                     ================================================== */}
 
-                            <div className="flex flex-col gap-4">
-                                <div className="grid grid-cols-2 gap-3">
+                            <div className="flex min-w-0 flex-col gap-4">
+                                <div className="grid min-w-0 grid-cols-2 gap-3">
                                     <InfoBox
                                         label="Lokasi"
                                         value={
@@ -383,14 +384,9 @@ export default function ToolDetailModal({ open, onOpenChange, tool }) {
 
                                     {/* CATATAN */}
                                     <Card className="col-span-full">
-                                        <CardContent className="pt-4">
-                                            <p className="mb-2 text-sm font-semibold">Catatan</p>
-
-                                            <div className="max-h-40 overflow-y-auto pr-1">
-                                                <p className="whitespace-pre-wrap break-words text-sm">
-                                                    {tool?.note || '-'}
-                                                </p>
-                                            </div>
+                                        <CardTitle className="my-2 pl-6 text-sm font-semibold">Catatan</CardTitle>
+                                        <CardContent className="max-h-32 overflow-y-auto lg:max-h-20">
+                                            <p className="whitespace-pre-wrap text-sm">{tool?.note || '-'}</p>
                                         </CardContent>
                                     </Card>
                                 </div>
@@ -405,60 +401,62 @@ export default function ToolDetailModal({ open, onOpenChange, tool }) {
                             <CardContent className="p-0">
                                 <p className="p-4 text-sm font-semibold">Riwayat Stock Opname</p>
 
-                                <Table className="overflow-x-auto">
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead className="px-4">#</TableHead>
-
-                                            <TableHead>Tanggal</TableHead>
-
-                                            <TableHead>Stok Sistem</TableHead>
-
-                                            <TableHead>Stok Fisik</TableHead>
-
-                                            <TableHead>Selisih</TableHead>
-
-                                            <TableHead>Status</TableHead>
-                                            <TableHead>Alasan Perbedaan Stok</TableHead>
-
-                                            <TableHead>Catatan</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-
-                                    <TableBody>
-                                        {opnames.pagedItems.length === 0 ? (
+                                <div className="w-full min-w-0 overflow-x-auto">
+                                    <Table className="min-w-[850px]">
+                                        <TableHeader>
                                             <TableRow>
-                                                <TableCell
-                                                    colSpan={7}
-                                                    className="py-6 text-center text-muted-foreground"
-                                                >
-                                                    Belum ada riwayat stock opname
-                                                </TableCell>
+                                                <TableHead className="px-4">#</TableHead>
+
+                                                <TableHead>Tanggal</TableHead>
+
+                                                <TableHead>Stok Sistem</TableHead>
+
+                                                <TableHead>Stok Fisik</TableHead>
+
+                                                <TableHead>Selisih</TableHead>
+
+                                                <TableHead>Status</TableHead>
+                                                <TableHead>Alasan Perbedaan Stok</TableHead>
+
+                                                <TableHead>Catatan</TableHead>
                                             </TableRow>
-                                        ) : (
-                                            opnames.pagedItems.map((row, index) => (
-                                                <TableRow key={row.id}>
-                                                    <TableCell className="px-4">
-                                                        {(opnames.page - 1) * opnames.perPage + index + 1}
+                                        </TableHeader>
+
+                                        <TableBody>
+                                            {opnames.pagedItems.length === 0 ? (
+                                                <TableRow>
+                                                    <TableCell
+                                                        colSpan={7}
+                                                        className="py-6 text-center text-muted-foreground"
+                                                    >
+                                                        Belum ada riwayat stock opname
                                                     </TableCell>
-
-                                                    <TableCell>{formatDateIndo(row.date)}</TableCell>
-
-                                                    <TableCell>{row.system_stock}</TableCell>
-
-                                                    <TableCell>{row.physical_stock}</TableCell>
-
-                                                    <TableCell>{row.difference}</TableCell>
-
-                                                    <TableCell>{row.status}</TableCell>
-                                                    <TableCell>{row.discrepancy_reason || '-'}</TableCell>
-
-                                                    <TableCell>{row.note || '-'}</TableCell>
                                                 </TableRow>
-                                            ))
-                                        )}
-                                    </TableBody>
-                                </Table>
+                                            ) : (
+                                                opnames.pagedItems.map((row, index) => (
+                                                    <TableRow key={row.id}>
+                                                        <TableCell className="px-4">
+                                                            {(opnames.page - 1) * opnames.perPage + index + 1}
+                                                        </TableCell>
+
+                                                        <TableCell>{formatDateIndo(row.date)}</TableCell>
+
+                                                        <TableCell>{row.system_stock}</TableCell>
+
+                                                        <TableCell>{row.physical_stock}</TableCell>
+
+                                                        <TableCell>{row.difference}</TableCell>
+
+                                                        <TableCell>{row.status}</TableCell>
+                                                        <TableCell>{row.discrepancy_reason || '-'}</TableCell>
+
+                                                        <TableCell>{row.note || '-'}</TableCell>
+                                                    </TableRow>
+                                                ))
+                                            )}
+                                        </TableBody>
+                                    </Table>
+                                </div>
                                 <ClientPagination
                                     page={opnames.page}
                                     setPage={opnames.setPage}
@@ -478,57 +476,58 @@ export default function ToolDetailModal({ open, onOpenChange, tool }) {
                         <Card className="mt-6">
                             <CardContent className="p-0">
                                 <p className="p-4 text-sm font-semibold">Riwayat Peminjaman</p>
-
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead className="px-4">#</TableHead>
-
-                                            <TableHead>Kode Pinjam</TableHead>
-
-                                            <TableHead>Dipinjam Oleh</TableHead>
-
-                                            <TableHead>Tanggal Pinjam</TableHead>
-
-                                            <TableHead>Tanggal Kembali</TableHead>
-
-                                            <TableHead>Status</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-
-                                    <TableBody>
-                                        {loans.pagedItems.length === 0 ? (
+                                <div className="w-full min-w-0 overflow-x-auto">
+                                    <Table className="min-w-[650px]">
+                                        <TableHeader>
                                             <TableRow>
-                                                <TableCell
-                                                    colSpan={6}
-                                                    className="py-6 text-center text-muted-foreground"
-                                                >
-                                                    Belum ada riwayat peminjaman
-                                                </TableCell>
+                                                <TableHead className="px-4">#</TableHead>
+
+                                                <TableHead>Kode Pinjam</TableHead>
+
+                                                <TableHead>Dipinjam Oleh</TableHead>
+
+                                                <TableHead>Tanggal Pinjam</TableHead>
+
+                                                <TableHead>Tanggal Kembali</TableHead>
+
+                                                <TableHead>Status</TableHead>
                                             </TableRow>
-                                        ) : (
-                                            loans.pagedItems.map((row, index) => (
-                                                <TableRow key={row.id}>
-                                                    <TableCell className="px-4">
-                                                        {(loans.page - 1) * loans.perPage + index + 1}
+                                        </TableHeader>
+
+                                        <TableBody>
+                                            {loans.pagedItems.length === 0 ? (
+                                                <TableRow>
+                                                    <TableCell
+                                                        colSpan={6}
+                                                        className="py-6 text-center text-muted-foreground"
+                                                    >
+                                                        Belum ada riwayat peminjaman
                                                     </TableCell>
-
-                                                    <TableCell>{row.loan_code}</TableCell>
-
-                                                    <TableCell>{row.loan_by ?? '-'}</TableCell>
-
-                                                    <TableCell>{formatDateIndo(row.loan_date)}</TableCell>
-
-                                                    <TableCell>
-                                                        {row.return_date ? formatDateIndo(row.return_date) : '-'}
-                                                    </TableCell>
-
-                                                    <TableCell>{row.status}</TableCell>
                                                 </TableRow>
-                                            ))
-                                        )}
-                                    </TableBody>
-                                </Table>
+                                            ) : (
+                                                loans.pagedItems.map((row, index) => (
+                                                    <TableRow key={row.id}>
+                                                        <TableCell className="px-4">
+                                                            {(loans.page - 1) * loans.perPage + index + 1}
+                                                        </TableCell>
+
+                                                        <TableCell>{row.loan_code}</TableCell>
+
+                                                        <TableCell>{row.loan_by ?? '-'}</TableCell>
+
+                                                        <TableCell>{formatDateIndo(row.loan_date)}</TableCell>
+
+                                                        <TableCell>
+                                                            {row.return_date ? formatDateIndo(row.return_date) : '-'}
+                                                        </TableCell>
+
+                                                        <TableCell>{row.status}</TableCell>
+                                                    </TableRow>
+                                                ))
+                                            )}
+                                        </TableBody>
+                                    </Table>
+                                </div>
 
                                 <ClientPagination
                                     page={loans.page}
@@ -572,7 +571,7 @@ export default function ToolDetailModal({ open, onOpenChange, tool }) {
                             <img
                                 src={images[selectedImageIndex].url}
                                 alt={`${tool?.name} ${selectedImageIndex + 1}`}
-                                className="max-h-[85vh] max-w-[85vw] rounded-lg object-contain"
+                                className="max-h-[85vh] max-w-[85vw] rounded-lg object-contain lg:max-w-[65vw] xl:max-w-[55vw]"
                             />
 
                             {/* =================================
@@ -643,7 +642,7 @@ export default function ToolDetailModal({ open, onOpenChange, tool }) {
 
 function Badge({ children }) {
     return (
-        <span className="rounded-full border border-blue-500 px-3 py-1 text-xs font-medium text-blue-600">
+        <span className={`rounded-full border border-blue-500 px-3 py-1 text-xs font-medium text-blue-600`}>
             {children}
         </span>
     );
@@ -657,10 +656,10 @@ function Badge({ children }) {
 
 function InfoBox({ label, value }) {
     return (
-        <div className="rounded-lg border p-4">
+        <div className="min-w-0 rounded-lg border p-3 sm:p-4">
             <p className="text-xs text-muted-foreground">{label}</p>
 
-            <p className="mt-1 truncate font-semibold">{value}</p>
+            <p className="mt-1 break-words text-sm font-semibold sm:text-base">{value}</p>
         </div>
     );
 }
