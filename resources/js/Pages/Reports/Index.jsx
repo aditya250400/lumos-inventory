@@ -64,7 +64,26 @@ export default function Index(props) {
         only: ['report_type', 'tools', 'stockOpnames', 'summary', 'categories', 'state'],
     });
 
-    const setType = (type) => setParams((prev) => ({ ...prev, type, page: 1 }));
+    const setType = (type) =>
+        setParams((prev) => ({
+            ...prev,
+            type,
+            page: 1,
+            location_id: '',
+            category: '',
+            created_by: '',
+            status: '',
+            inventory_type: '',
+            used_by: '',
+            date_from: '',
+            date_to: '',
+            load: '50',
+            location: '',
+            category: '',
+            status: '',
+            inventory_type: '',
+            used_by: '',
+        }));
 
     const onSortable = (field) => {
         setParams({
@@ -104,7 +123,6 @@ export default function Index(props) {
                           },
                 responseType: 'blob',
             });
-
             const url = window.URL.createObjectURL(
                 new Blob([response.data], {
                     type: response.headers['content-type'],

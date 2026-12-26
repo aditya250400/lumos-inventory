@@ -37,9 +37,11 @@ class StockOpnameReportExport implements
         private readonly array $filters,
         private readonly ?array $locationIds,
         private readonly array $filterLabels = [],
+        private readonly ?int $stockOpnameId = null,
     ) {
         $this->stockOpnames = collect();
     }
+
 
     public function collection(): Collection
     {
@@ -47,12 +49,16 @@ class StockOpnameReportExport implements
             ->filters($this->filters)
             ->where('status', StockOpnameEnum::DONE->value)
             ->when(
+                $this->stockOpnameId,
+                fn($q) => $q->where('id', $this->stockOpnameId)
+            )
+            ->when(
                 $this->locationIds,
                 fn($q) => $q->whereIn('location_id', $this->locationIds)
             )
             ->withCount([
                 'details as mismatch_count' => fn($q) =>
-                $q->where('status', 'Tidak Sesuai'),
+                $q->where('status', '!=', 'Sesuai'),
             ])
             ->with([
                 'location',
@@ -68,14 +74,13 @@ class StockOpnameReportExport implements
         foreach ($this->stockOpnames as $stockOpname) {
             $details = $stockOpname->details
                 ->sortBy(
-                    fn($detail) =>
-                    $detail->status === 'Tidak Sesuai' ? 0 : 1
+                    fn($detail) => $detail->status !== 'Sesuai' ? 0 : 1
                 );
 
             foreach ($details as $detail) {
                 $this->totalDetails++;
 
-                if ($detail->status === 'Tidak Sesuai') {
+                if ($detail->status !== 'Sesuai') {
                     $this->totalMismatch++;
                 }
 
@@ -88,6 +93,7 @@ class StockOpnameReportExport implements
 
         return $rows;
     }
+
 
     public function headings(): array
     {

@@ -106,13 +106,13 @@ class ReportController extends Controller
                 'date_to',
             ]))
             ->withCount([
-                'details as mismatch_count' => fn($q) => $q->where('status', 'Tidak Sesuai'),
+                'details as mismatch_count' => fn($q) =>  $q->where('status', '!=', 'Sesuai'),
                 'details as difference_count' => function ($query) {
                     $query->whereColumn('system_stock', '!=', 'physical_stock');
                 }
 
             ])
-            ->with(['location', 'createdBy', 'details.tool'])
+            ->with(['location.parent', 'createdBy', 'details.tool'])
             ->paginate(request()->input('load', 10));
 
         return inertia('Reports/Index', [
@@ -163,13 +163,48 @@ class ReportController extends Controller
 
     public function exportStockOpnamesExcel(Request $request)
     {
+        $stockOpnameId = $request->input('stock_opname_id');
 
+        $isDetail = !empty($stockOpnameId);
 
-        $locationIds = $this->resolveLocationIds($request->input('location'));
-        $filters = $request->only(['location', 'date_from', 'date_to', 'created_by']);
+        $locationIds = $isDetail
+            ? null
+            : $this->resolveLocationIds($request->input('location'));
+
+        $filters = $isDetail
+            ? []
+            : $request->only([
+                'location',
+                'date_from',
+                'date_to',
+                'created_by',
+            ]);
+
+        $filterLabels = $isDetail
+            ? StockOpname::with(['location.parent', 'createdBy'])
+            ->find($stockOpnameId)
+            : null;
+
+        $filterLabels = $isDetail
+            ? [
+                'Tanggal' => $filterLabels?->created_at?->format('d/m/Y H:i') ?? '-',
+                'Lokasi' => $filterLabels?->location
+                    ? $filterLabels->location->name
+                    . ($filterLabels->location->parent
+                        ? ' (' . $filterLabels->location->parent->name . ')'
+                        : '')
+                    : '-',
+                'Dibuat Oleh' => $filterLabels?->createdBy?->name ?? '-',
+            ]
+            : $this->buildStockOpnameFilterLabels($request);
 
         return Excel::download(
-            new StockOpnameReportExport($filters, $locationIds, $this->buildStockOpnameFilterLabels($request),),
+            new StockOpnameReportExport(
+                $filters,
+                $locationIds,
+                $filterLabels,
+                $isDetail ? (int) $stockOpnameId : null,
+            ),
             'laporan-stock-opname-' . now()->format('Y-m-d') . '.xlsx'
         );
     }

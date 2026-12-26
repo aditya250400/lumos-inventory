@@ -52,18 +52,14 @@ class StockOpnameResource extends JsonResource
                     'name' => 'Semua Kategori',
                 ];
             }),
-            'location' => $this->whenLoaded('location', function () {
-                return [
-                    'id' => $this->location->id,
-                    'name' => $this->location->name,
-                    'parent' => $this->location->relationLoaded('parent')
-                        ? [
-                            'id' => $this->location->parent?->id,
-                            'name' => $this->location->parent?->name,
-                        ]
-                        : null,
-                ];
-            }),
+            'location' => [
+                'id' => $this->location?->id,
+                'name' => $this->location?->name,
+                'parent' => $this->location?->parent ? [
+                    'id' => $this->location->parent->id,
+                    'name' => $this->location->parent->name,
+                ] : null,
+            ],
         ];
     }
 }

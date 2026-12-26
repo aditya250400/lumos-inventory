@@ -209,7 +209,7 @@ function ToolList({ tools, dateKey, empty }) {
 
 function MyLocationCard({ location }) {
     const href = location.parent_slug
-        ? route('location.sub-locations.show', [location.parent_slug, location.slug])
+        ? route('location.sub-locations.tools.index', [location.parent_slug, location.slug])
         : route('location.show', location.slug);
 
     return (

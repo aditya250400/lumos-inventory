@@ -1,7 +1,7 @@
 import EditToolModal from '@/Components/EditToolModal';
 import ClientPagination, { useClientPagination } from '@/Components/ClientPagination';
 import { Button } from '@/Components/ui/button';
-import { Card, CardContent } from '@/Components/ui/card';
+import { Card, CardContent, CardTitle } from '@/Components/ui/card';
 import { Dialog, DialogContent, DialogTitle } from '@/Components/ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/Components/ui/table';
 import AppLayout from '@/Layouts/AppLayout';
@@ -23,7 +23,7 @@ export default function Show({ tool, users, categories, locations, inventory_typ
     const handlePrintLabel = () => {
         if (!tool) return;
 
-        window.open(route('tools.print-label', tool), '_blank');
+        window.open(route('tools.label-pdf', tool.tool_code), '_blank');
     };
 
     /*
@@ -361,12 +361,9 @@ export default function Show({ tool, users, categories, locations, inventory_typ
                             {/* CATATAN */}
 
                             <Card className="col-span-full">
-                                <CardContent className="pt-4">
-                                    <p className="mb-2 text-sm font-semibold">Catatan</p>
-
-                                    <div className="max-h-40 overflow-y-auto pr-1">
-                                        <p className="whitespace-pre-wrap break-words text-sm">{tool?.note || '-'}</p>
-                                    </div>
+                                <CardTitle className="my-2 pl-6 text-sm font-semibold">Catatan</CardTitle>
+                                <CardContent className="max-h-32 overflow-y-auto lg:max-h-20">
+                                    <p className="whitespace-pre-wrap text-sm">{tool?.note || '-'}</p>
                                 </CardContent>
                             </Card>
                         </div>

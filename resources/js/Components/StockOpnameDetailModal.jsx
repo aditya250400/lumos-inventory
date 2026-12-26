@@ -9,8 +9,10 @@ import {
 } from '@/Components/ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/Components/ui/table';
 import { formatDateIndo } from '@/lib/utils';
-import { IconDownload, IconFilter, IconPdf, IconPrinter } from '@tabler/icons-react';
+import { IconDownload, IconFileSpreadsheet, IconFilter, IconPdf, IconPrinter } from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
+import axios from 'axios';
+import { toast } from 'sonner';
 import ToolStatusBadge from './ToolStatusBadge';
 import ClientPagination, { useClientPagination } from './ClientPagination';
 import { IconPhoto, IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
@@ -21,6 +23,8 @@ export default function StockOpnameDetailModal({ open, onOpenChange, stockOpname
     //untuk image modal
     const [selectedImage, setSelectedImage] = useState(null);
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+
+    const [loadingExport, setLoadingExport] = useState(null);
 
     const allDetails = stockOpname?.details ?? [];
 
@@ -76,6 +80,68 @@ export default function StockOpnameDetailModal({ open, onOpenChange, stockOpname
 
     const showNextImage = () => {
         setSelectedImageIndex((current) => (current === selectedImage.images.length - 1 ? 0 : current + 1));
+    };
+
+    // handle export excel
+    const handleExport = async (kind) => {
+        if (loadingExport) return;
+
+        setLoadingExport(kind);
+
+        try {
+            const response = await axios.get(route(`reports.stock-opnames.export.${kind}`), {
+                params: {
+                    stock_opname_id: stockOpname.id,
+                    location_id: stockOpname.location?.id ?? '',
+                    date_from: stockOpname.created_at?.slice(0, 10) ?? '',
+                    date_to: stockOpname.created_at?.slice(0, 10) ?? '',
+                    location: stockOpname.location?.slug ?? '',
+                    created_by: stockOpname.createdBy?.id ?? '',
+                },
+                responseType: 'blob',
+            });
+
+            const url = window.URL.createObjectURL(
+                new Blob([response.data], {
+                    type: response.headers['content-type'],
+                }),
+            );
+
+            const link = document.createElement('a');
+
+            link.href = url;
+
+            const now = new Date();
+
+            const date = now
+                .toLocaleDateString('id-ID', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                })
+                .replace(/\//g, '-');
+
+            const time = now.toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+            });
+
+            link.download = `detail-stock-opname-${stockOpname.id}-${date}_${time}.${kind === 'excel' ? 'xlsx' : 'pdf'}`;
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            window.URL.revokeObjectURL(url);
+
+            toast.success('Export berhasil');
+        } catch (error) {
+            console.error('Export gagal:', error);
+            toast.error('Export gagal');
+        } finally {
+            setLoadingExport(null);
+        }
     };
 
     return (
@@ -145,9 +211,10 @@ export default function StockOpnameDetailModal({ open, onOpenChange, stockOpname
                 )}
 
                 {/* FILTER */}
-                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                <div className="flex flex-row items-center justify-between gap-3">
                     <Button
                         type="button"
+                        className="w-full lg:w-fit"
                         variant={showDifferencesOnly ? 'slate' : 'outline'}
                         size="sm"
                         disabled={differenceCount === 0}
@@ -160,6 +227,18 @@ export default function StockOpnameDetailModal({ open, onOpenChange, stockOpname
                         {showDifferencesOnly
                             ? 'Tampilkan Semua'
                             : `Tampilkan Selisih${differenceCount > 0 ? ` (${differenceCount})` : ''}`}
+                    </Button>
+
+                    <Button
+                        className="w-full lg:w-fit"
+                        variant="green"
+                        size="sm"
+                        disabled={loadingExport !== null}
+                        onClick={() => handleExport('excel')}
+                    >
+                        <IconFileSpreadsheet className="size-4" />
+
+                        {loadingExport === 'excel' ? 'Memproses...' : 'Export Excel'}
                     </Button>
                 </div>
 
