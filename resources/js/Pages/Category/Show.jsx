@@ -149,15 +149,18 @@ export default function Show(
                 <Card>
                     <CardHeader
                         className={`mb-4 p-0 ${
-                            activeTab === 'attributes' ? 'flex flex-row items-center justify-between' : ''
+                            activeTab === 'attributes'
+                                ? 'flex flex-col justify-between lg:flex-row lg:items-center'
+                                : ''
                         }`}
                     >
                         <div className="flex w-full flex-col gap-4 px-6 py-4 lg:w-full lg:flex-row lg:items-center lg:justify-between">
                             {/* Tab switch: Daftar Tools / Daftar Attribute */}
-                            <div className="flex rounded-lg border p-0.5">
+                            <div className="flex w-full rounded-lg border p-0.5">
                                 <Button
                                     type="button"
                                     size="sm"
+                                    className="w-full"
                                     variant={activeTab === 'attributes' ? 'blue' : 'ghost'}
                                     onClick={() => setActiveTab('attributes')}
                                 >
@@ -167,6 +170,7 @@ export default function Show(
                                 <Button
                                     type="button"
                                     size="sm"
+                                    className="w-full"
                                     variant={activeTab === 'tools' ? 'blue' : 'ghost'}
                                     onClick={() => setActiveTab('tools')}
                                 >
@@ -245,9 +249,9 @@ export default function Show(
 
                         {/* Attribute actions */}
                         {activeTab === 'attributes' && (
-                            <div className="flex justify-end px-6 pb-4">
+                            <div className="px-6 pb-4 lg:flex lg:justify-end">
                                 {hasAnyPermissions(auth.permissions, ['category.update']) && (
-                                    <Button onClick={openCreate} variant="blue" size="sm">
+                                    <Button onClick={openCreate} variant="blue" size="sm" className="w-full lg:w-fit">
                                         <IconPlus className="size-4" />
                                         Tambah Attribute
                                     </Button>
