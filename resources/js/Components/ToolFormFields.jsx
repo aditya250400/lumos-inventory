@@ -289,6 +289,26 @@ export default function ToolFormFields({
 
                             {errors.note && <p className="text-sm text-red-500">{errors.note}</p>}
                         </div>
+
+                        {/* Link youtube */}
+                        <div className="col-span-full grid gap-2">
+                            <Label htmlFor="youtube_url">Link Video YouTube</Label>
+
+                            <Input
+                                id="youtube_url"
+                                type="url"
+                                placeholder="https://www.youtube.com/watch?v=xxxxxxxxxxx"
+                                value={data.youtube_url ?? ''}
+                                onChange={(e) => setData('youtube_url', e.target.value)}
+                            />
+
+                            <p className="text-xs text-muted-foreground">
+                                Masukkan link video YouTube untuk preview kondisi tool. Video disarankan menggunakan
+                                visibilitas Unlisted.
+                            </p>
+
+                            {errors.youtube_url && <p className="text-sm text-red-500">{errors.youtube_url}</p>}
+                        </div>
                     </div>
                 </div>
 

@@ -193,6 +193,7 @@ class ToolController extends Controller
                     'status' => $request->status,
                     'used_by' => $request->used_by,
                     'note' => $request->note,
+                    'youtube_url' => $request->youtube_url,
                 ]);
 
                 // Loop Accessories
@@ -228,6 +229,7 @@ class ToolController extends Controller
                     'status' => $request->status,
                     'used_by' => $request->used_by,
                     'note' => $request->note,
+                    'youtube_url' => $request->youtube_url,
                 ]);
 
                 //  * ==========================================

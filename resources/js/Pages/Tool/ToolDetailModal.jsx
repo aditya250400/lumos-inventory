@@ -7,10 +7,22 @@ import { formatDateIndo } from '@/lib/utils';
 import { IconChevronLeft, IconChevronRight, IconPhoto, IconPrinter, IconLoader2 } from '@tabler/icons-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+function getYoutubeEmbedUrl(url) {
+    if (!url) return null;
+
+    const match = url.match(
+        /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+    );
+
+    return match ? `https://www.youtube-nocookie.com/embed/${match[1]}` : null;
+}
+
 export default function ToolDetailModal({ open, onOpenChange, tool }) {
     const opnames = useClientPagination(tool?.stock_opname_history ?? [], 10);
 
     const loans = useClientPagination(tool?.loan_history ?? [], 10);
+
+    const youtubeEmbedUrl = getYoutubeEmbedUrl(tool?.youtube_url);
 
     const handlePrintLabel = () => {
         if (!tool) return;
@@ -392,6 +404,34 @@ export default function ToolDetailModal({ open, onOpenChange, tool }) {
                                 </div>
                             </div>
                         </div>
+
+                        {/* =================================================
+    VIDEO PREVIEW TOOL
+================================================== */}
+
+                        {youtubeEmbedUrl && (
+                            <Card className="mt-6">
+                                <CardContent className="p-4 sm:p-6">
+                                    <div className="mb-3">
+                                        <p className="text-sm font-semibold">Video Preview Tool</p>
+                                        <p className="text-xs text-muted-foreground">
+                                            Video kondisi dan informasi visual tool
+                                        </p>
+                                    </div>
+
+                                    <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
+                                        <iframe
+                                            src={youtubeEmbedUrl}
+                                            title={`Video preview ${tool?.name}`}
+                                            className="h-full w-full"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            referrerPolicy="strict-origin-when-cross-origin"
+                                            allowFullScreen
+                                        />
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        )}
 
                         {/* =================================================
                     RIWAYAT STOCK OPNAME

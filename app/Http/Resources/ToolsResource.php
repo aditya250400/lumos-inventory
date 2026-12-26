@@ -16,6 +16,7 @@ class ToolsResource extends JsonResource
             'inventory_type' => $this->inventory_type,
             'status' => $this->status,
             'note' => $this->note,
+            'youtube_url' => $this->youtube_url,
             'location' => $this->whenLoaded('location', function () {
                 return [
                     'id' => $this->location->id,

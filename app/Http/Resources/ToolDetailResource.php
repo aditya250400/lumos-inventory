@@ -17,6 +17,7 @@ class ToolDetailResource extends JsonResource
             'inventory_type' => $this->inventory_type,
             'status' => $this->status,
             'note' => $this->note,
+            'youtube_url' => $this->youtube_url,
             'accessories' => $this->whenLoaded('accessories', function () {
                 return $this->accessories->map(fn($accessory) => [
                     'id' => $accessory->id,

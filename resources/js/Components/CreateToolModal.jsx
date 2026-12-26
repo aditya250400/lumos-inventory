@@ -27,6 +27,7 @@ function emptyData() {
         used_by: '',
         status: 'Tersedia',
         note: '',
+        youtube_url: '',
         attributes: [],
         accessories: [],
     };

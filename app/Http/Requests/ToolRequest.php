@@ -26,6 +26,12 @@ class ToolRequest extends FormRequest
             'status' => ['required', Rule::enum(ToolEnum::class)],
             'used_by' => ['nullable', 'integer', 'exists:users,id'],
             'note' => ['nullable', 'string'],
+            'youtube_url' => [
+                'nullable',
+                'url',
+                'max:2048',
+                'regex:/^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\//i',
+            ],
 
             // Attribut dinamis sesuai kategori yang dipilih
             'attributes' => ['nullable', 'array'],

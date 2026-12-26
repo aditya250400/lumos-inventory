@@ -24,6 +24,7 @@ function emptyData() {
         used_by: '',
         status: 'Tersedia',
         note: '',
+        youtube_url: '',
         attributes: [],
         accessories: [],
     };
@@ -165,6 +166,7 @@ export default function EditToolModal({
             used_by: tool.used_by?.id ? String(tool.used_by.id) : '',
             status: tool.status ?? 'Tersedia',
             note: tool.note ?? '',
+            youtube_url: tool?.youtube_url ?? '',
             attributes: (tool.attributes ?? []).map((attribute) => ({
                 tool_attribute_id: attribute.tool_attribute_id,
                 value: attribute.value,
