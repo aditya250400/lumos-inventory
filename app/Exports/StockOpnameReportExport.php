@@ -459,6 +459,30 @@ class StockOpnameReportExport implements
                         ->setHorizontal(
                             Alignment::HORIZONTAL_CENTER
                         );
+
+                    // =====================================================
+                    // HIGHLIGHT DATA TIDAK SESUAI
+                    // =====================================================
+
+                    for ($row = $dataStartRow; $row <= $highestRow; $row++) {
+                        $status = $sheet->getCell("I{$row}")->getValue();
+
+                        if ($status !== 'Sesuai') {
+                            $sheet->getStyle("A{$row}:J{$row}")->applyFromArray([
+                                'fill' => [
+                                    'fillType' => Fill::FILL_SOLID,
+                                    'startColor' => [
+                                        'rgb' => 'FCE8E8',
+                                    ],
+                                ],
+                                'font' => [
+                                    'color' => [
+                                        'rgb' => 'B91C1C',
+                                    ],
+                                ],
+                            ]);
+                        }
+                    }
                 }
 
                 // =====================================================
