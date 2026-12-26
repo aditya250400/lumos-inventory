@@ -123,14 +123,14 @@ export default function Show(
         <>
             <div className="flex w-full flex-col pb-32">
                 {/* Header */}
-                <div className="mb-8 flex flex-col items-start justify-between gap-y-4 lg:flex-row lg:items-center">
+                <div className="mb-8 flex flex-row items-center justify-between gap-y-4">
                     <HeaderTitle
                         title={category.name}
                         subtitle={`Detail kategori ${category.name}`}
                         icon={IconCategory2}
                     />
 
-                    <Button asChild variant="blue" size="xl" className="w-full lg:w-auto">
+                    <Button asChild variant="blue" size="xl" className="">
                         <Link href={route('category.index')}>
                             <IconArrowLeft className="size-4" />
                             Kembali
@@ -154,13 +154,13 @@ export default function Show(
                                 : ''
                         }`}
                     >
-                        <div className="flex w-full flex-col gap-4 px-6 py-4 lg:w-full lg:flex-row lg:items-center lg:justify-between">
+                        <div className="flex flex-col gap-4 px-6 py-4 lg:w-full lg:flex-row lg:items-center lg:justify-between">
                             {/* Tab switch: Daftar Tools / Daftar Attribute */}
-                            <div className="flex w-full rounded-lg border p-0.5">
+                            <div className="flex rounded-lg border p-0.5">
                                 <Button
                                     type="button"
                                     size="sm"
-                                    className="w-full"
+                                    className="w-full lg:w-auto"
                                     variant={activeTab === 'attributes' ? 'blue' : 'ghost'}
                                     onClick={() => setActiveTab('attributes')}
                                 >
@@ -170,7 +170,7 @@ export default function Show(
                                 <Button
                                     type="button"
                                     size="sm"
-                                    className="w-full"
+                                    className="w-full lg:w-auto"
                                     variant={activeTab === 'tools' ? 'blue' : 'ghost'}
                                     onClick={() => setActiveTab('tools')}
                                 >

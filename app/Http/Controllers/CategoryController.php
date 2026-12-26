@@ -70,6 +70,7 @@ class CategoryController extends Controller
         $tools = Tool::filter(request()->only(['search']))
             ->sorting(request()->only(['field', 'direction']))
             ->where('category_id', $category->id)
+            ->withCount(['accessories'])
             ->with([
 
                 'stockOpnameDetails' => fn($query) =>
