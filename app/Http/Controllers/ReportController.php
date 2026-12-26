@@ -105,6 +105,7 @@ class ReportController extends Controller
                 'date_from',
                 'date_to',
             ]))
+            ->sorting(request()->only(['field', 'direction']))
             ->withCount([
                 'details as mismatch_count' => fn($q) =>  $q->where('status', '!=', 'Sesuai'),
                 'details as difference_count' => function ($query) {
@@ -113,6 +114,7 @@ class ReportController extends Controller
 
             ])
             ->with(['location.parent', 'createdBy', 'details.tool'])
+            ->orderBy('created_at', 'asc')
             ->paginate(request()->input('load', 10));
 
         return inertia('Reports/Index', [

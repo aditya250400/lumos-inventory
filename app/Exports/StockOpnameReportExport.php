@@ -65,8 +65,7 @@ class StockOpnameReportExport implements
                 'createdBy',
                 'details.tool',
             ])
-            ->orderByDesc('mismatch_count')
-            ->orderByDesc('created_at')
+            ->orderBy('created_at')
             ->get();
 
         $rows = collect();

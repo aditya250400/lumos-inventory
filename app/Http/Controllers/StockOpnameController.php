@@ -36,7 +36,7 @@ class StockOpnameController extends Controller
             ]))
             ->sorting(request()->only(['field', 'direction']))
             ->with(['createdBy', 'location', 'details.tool.images', 'category'])
-            ->latest('created_at')
+            ->orderBy('created_at')
             ->paginate(request()->input('load', 50));
 
         return inertia('StockOpnames/Index', [
