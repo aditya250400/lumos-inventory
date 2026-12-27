@@ -35,10 +35,7 @@ export default function Index(props) {
     const defaultParams = {
         type: props.report_type ?? 'tools',
         location_id: '',
-        category: '',
         created_by: '',
-        status: '',
-        inventory_type: '',
         used_by: '',
         date_from: '',
         date_to: '',
@@ -48,7 +45,6 @@ export default function Index(props) {
         category: '',
         status: '',
         inventory_type: '',
-        used_by: '',
     };
 
     const [params, setParams] = useState(props.state);
