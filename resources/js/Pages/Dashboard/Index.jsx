@@ -29,7 +29,7 @@ import {
     YAxis,
 } from 'recharts';
 import AppLayout from '@/Layouts/AppLayout';
-import HeaderTitle from '@/Components/HeaderTitle';
+import HeaderTitle from '@/components/HeaderTitle';
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                            */

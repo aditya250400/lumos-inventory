@@ -1,4 +1,4 @@
-import HeaderTitle from '@/Components/HeaderTitle';
+import HeaderTitle from '@/components/HeaderTitle';
 import AppLayout from '@/Layouts/AppLayout';
 import { IconLayout2 } from '@tabler/icons-react';
 

@@ -1,4 +1,4 @@
-import { Button } from '@/Components/ui/button';
+import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogContent,
@@ -6,8 +6,8 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from '@/Components/ui/dialog';
-import ToolFormFields from '@/Components/ToolFormFields';
+} from '@/components/ui/dialog';
+import ToolFormFields from '@/components/ToolFormFields';
 import { blobToFile, clearDraftImages, getDraftImages, saveDraftImages } from '@/lib/toolImageDb';
 import { flashMessage } from '@/lib/utils';
 import { useForm } from '@inertiajs/react';

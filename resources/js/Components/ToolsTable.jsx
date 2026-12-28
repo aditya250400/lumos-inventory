@@ -1,8 +1,8 @@
-import AlertAction from '@/Components/AlertAction';
-import EmptyState from '@/Components/EmptyState';
-import ToolStatusBadge from '@/Components/ToolStatusBadge';
-import { Button } from '@/Components/ui/button';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/Components/ui/table';
+import AlertAction from '@/components/AlertAction';
+import EmptyState from '@/components/EmptyState';
+import ToolStatusBadge from '@/components/ToolStatusBadge';
+import { Button } from '@/components/ui/button';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import hasAnyPermissions, { deleteAction, formatDateIndo } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
 import { IconArrowsDownUp, IconLocationSearch, IconPencil, IconTrash } from '@tabler/icons-react';

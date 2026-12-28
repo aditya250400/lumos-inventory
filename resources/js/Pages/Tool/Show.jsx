@@ -1,9 +1,9 @@
-import EditToolModal from '@/Components/EditToolModal';
-import ClientPagination, { useClientPagination } from '@/Components/ClientPagination';
-import { Button } from '@/Components/ui/button';
-import { Card, CardContent, CardTitle } from '@/Components/ui/card';
-import { Dialog, DialogContent, DialogTitle } from '@/Components/ui/dialog';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/Components/ui/table';
+import EditToolModal from '@/components/EditToolModal';
+import ClientPagination, { useClientPagination } from '@/components/ClientPagination';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardTitle } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/Layouts/AppLayout';
 import { formatDateIndo } from '@/lib/utils';
 import { Link } from '@inertiajs/react';

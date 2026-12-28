@@ -1,14 +1,14 @@
-import AlertAction from '@/Components/AlertAction';
-import EmptyState from '@/Components/EmptyState';
-import HeaderTitle from '@/Components/HeaderTitle';
-import PaginationTable from '@/Components/PaginationTable';
-import ToolCard from '@/Components/ToolCard';
-import ViewSwitcher from '@/Components/ViewSwitcher';
-import { Button } from '@/Components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader } from '@/Components/ui/card';
-import { Input } from '@/Components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Components/ui/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/Components/ui/table';
+import AlertAction from '@/components/AlertAction';
+import EmptyState from '@/components/EmptyState';
+import HeaderTitle from '@/components/HeaderTitle';
+import PaginationTable from '@/components/PaginationTable';
+import ToolCard from '@/components/ToolCard';
+import ViewSwitcher from '@/components/ViewSwitcher';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import useViewMode from '@/hooks/UseViewMode';
 import UseFilter from '@/hooks/UseFilter';
 import AppLayout from '@/Layouts/AppLayout';
@@ -29,11 +29,11 @@ import {
 } from '@tabler/icons-react';
 import { useEffect, useMemo, useState } from 'react';
 import AttributeModal from './AttributeModal';
-import StatCard from '@/Components/StatCard';
-import ShowFilter from '@/Components/ShowFilter';
-import ToolsTable from '@/Components/ToolsTable';
-import CreateToolModal from '@/Components/CreateToolModal';
-import EditToolModal from '@/Components/EditToolModal';
+import StatCard from '@/components/StatCard';
+import ShowFilter from '@/components/ShowFilter';
+import ToolsTable from '@/components/ToolsTable';
+import CreateToolModal from '@/components/CreateToolModal';
+import EditToolModal from '@/components/EditToolModal';
 import ToolDetailModal from '../Tool/ToolDetailModal';
 
 export default function Show(

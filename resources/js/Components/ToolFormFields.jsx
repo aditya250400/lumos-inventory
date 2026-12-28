@@ -1,8 +1,8 @@
-import { Input } from '@/Components/ui/input';
-import { Label } from '@/Components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Components/ui/select';
-import { Textarea } from '@/Components/ui/textarea';
-import { Dialog, DialogContent, DialogTitle } from '@/Components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { IconCamera, IconPhoto, IconPlus, IconStar, IconTrash, IconLoader2 } from '@tabler/icons-react';
 import { useRef, useState } from 'react';
 import { compressImage } from '@/lib/compressImage';

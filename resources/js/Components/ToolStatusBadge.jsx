@@ -1,4 +1,4 @@
-import { Badge } from '@/Components/ui/badge';
+import { Badge } from '@/components/ui/badge';
 
 export const TOOL_STATUS_STYLES = {
     Tersedia: {

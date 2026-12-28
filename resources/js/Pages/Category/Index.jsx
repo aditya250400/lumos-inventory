@@ -1,13 +1,13 @@
-import AlertAction from '@/Components/AlertAction';
-import EmptyState from '@/Components/EmptyState';
-import HeaderTitle from '@/Components/HeaderTitle';
-import PaginationTable from '@/Components/PaginationTable';
-import ShowFilter from '@/Components/ShowFilter';
-import { Button } from '@/Components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader } from '@/Components/ui/card';
-import { Input } from '@/Components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Components/ui/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/Components/ui/table';
+import AlertAction from '@/components/AlertAction';
+import EmptyState from '@/components/EmptyState';
+import HeaderTitle from '@/components/HeaderTitle';
+import PaginationTable from '@/components/PaginationTable';
+import ShowFilter from '@/components/ShowFilter';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import UseFilter from '@/hooks/UseFilter';
 import AppLayout from '@/Layouts/AppLayout';
 import hasAnyPermissions, { deleteAction, formatDateIndo } from '@/lib/utils';
@@ -25,9 +25,9 @@ import {
 import { useState } from 'react';
 import CreateCategoryModal from './CreateCategoryModal';
 import EditCategoryModal from './EditCategoryModal';
-import ViewSwitcher from '@/Components/ViewSwitcher';
+import ViewSwitcher from '@/components/ViewSwitcher';
 import useViewMode from '@/hooks/UseViewMode';
-import CategoryCard from '@/Components/CategoryCard';
+import CategoryCard from '@/components/CategoryCard';
 
 export default function Index(props) {
     const { data: categories, meta, links } = props.categories;

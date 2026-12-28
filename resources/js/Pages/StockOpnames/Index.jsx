@@ -1,16 +1,16 @@
-import AlertAction from '@/Components/AlertAction';
-import EmptyState from '@/Components/EmptyState';
-import HeaderTitle from '@/Components/HeaderTitle';
-import PaginationTable from '@/Components/PaginationTable';
-import ShowFilter from '@/Components/ShowFilter';
-import StockOpnameModal from '@/Components/StockOpnameModal';
-import ToolStatusBadge from '@/Components/ToolStatusBadge';
-import { Button } from '@/Components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader } from '@/Components/ui/card';
-import { Input } from '@/Components/ui/input';
-import { Label } from '@/Components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Components/ui/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/Components/ui/table';
+import AlertAction from '@/components/AlertAction';
+import EmptyState from '@/components/EmptyState';
+import HeaderTitle from '@/components/HeaderTitle';
+import PaginationTable from '@/components/PaginationTable';
+import ShowFilter from '@/components/ShowFilter';
+import StockOpnameModal from '@/components/StockOpnameModal';
+import ToolStatusBadge from '@/components/ToolStatusBadge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import UseFilter from '@/hooks/UseFilter';
 import AppLayout from '@/Layouts/AppLayout';
 import hasAnyPermissions, { deleteAction, formatDateIndo } from '@/lib/utils';
@@ -24,7 +24,7 @@ import {
     IconPlus,
     IconRefresh,
 } from '@tabler/icons-react';
-import StockOpnameDetailModal from '@/Components/StockOpnameDetailModal';
+import StockOpnameDetailModal from '@/components/StockOpnameDetailModal';
 
 export default function Index(props) {
     const { data: stockOpnames, meta, links } = props.stockOpnames;

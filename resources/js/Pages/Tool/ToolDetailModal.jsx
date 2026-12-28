@@ -1,8 +1,8 @@
-import ClientPagination, { useClientPagination } from '@/Components/ClientPagination';
-import { Button } from '@/Components/ui/button';
-import { Card, CardContent, CardTitle } from '@/Components/ui/card';
-import { Dialog, DialogContent, DialogTitle } from '@/Components/ui/dialog';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/Components/ui/table';
+import ClientPagination, { useClientPagination } from '@/components/ClientPagination';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardTitle } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { formatDateIndo } from '@/lib/utils';
 import { IconChevronLeft, IconChevronRight, IconPhoto, IconPrinter, IconLoader2 } from '@tabler/icons-react';
 import { useEffect, useMemo, useRef, useState } from 'react';

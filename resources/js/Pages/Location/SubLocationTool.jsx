@@ -1,23 +1,23 @@
-import EmptyState from '@/Components/EmptyState';
-import HeaderTitle from '@/Components/HeaderTitle';
-import PaginationTable from '@/Components/PaginationTable';
-import ToolCard from '@/Components/ToolCard';
-import ToolsTable from '@/Components/ToolsTable';
-import ViewSwitcher from '@/Components/ViewSwitcher';
-import { Button } from '@/Components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader } from '@/Components/ui/card';
-import { Input } from '@/Components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Components/ui/select';
+import EmptyState from '@/components/EmptyState';
+import HeaderTitle from '@/components/HeaderTitle';
+import PaginationTable from '@/components/PaginationTable';
+import ToolCard from '@/components/ToolCard';
+import ToolsTable from '@/components/ToolsTable';
+import ViewSwitcher from '@/components/ViewSwitcher';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import useViewMode from '@/hooks/UseViewMode';
 import UseFilter from '@/hooks/UseFilter';
 import AppLayout from '@/Layouts/AppLayout';
 import { Link } from '@inertiajs/react';
 import { IconArrowLeft, IconDoor, IconLocation, IconPlus, IconRefresh } from '@tabler/icons-react';
 import { useState } from 'react';
-import ShowFilter from '@/Components/ShowFilter';
+import ShowFilter from '@/components/ShowFilter';
 import hasAnyPermissions from '@/lib/utils';
-import CreateToolModal from '@/Components/CreateToolModal';
-import EditToolModal from '@/Components/EditToolModal';
+import CreateToolModal from '@/components/CreateToolModal';
+import EditToolModal from '@/components/EditToolModal';
 import ToolDetailModal from '../Tool/ToolDetailModal';
 
 export default function SubLocationTool({

@@ -1,5 +1,5 @@
-import NavLink from '@/Components/NavLink';
-import { Avatar, AvatarFallback, AvatarImage } from '@/Components/ui/avatar';
+import NavLink from '@/components/NavLink';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import hasAnyPermissions from '@/lib/utils';
 import { Link } from '@inertiajs/react';
 import {

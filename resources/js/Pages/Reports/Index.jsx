@@ -1,11 +1,11 @@
-import HeaderTitle from '@/Components/HeaderTitle';
-import PaginationTable from '@/Components/PaginationTable';
-import ToolsTable from '@/Components/ToolsTable';
-import { Button } from '@/Components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader } from '@/Components/ui/card';
-import { Input } from '@/Components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Components/ui/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/Components/ui/table';
+import HeaderTitle from '@/components/HeaderTitle';
+import PaginationTable from '@/components/PaginationTable';
+import ToolsTable from '@/components/ToolsTable';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import UseFilter from '@/hooks/UseFilter';
 import AppLayout from '@/Layouts/AppLayout';
 import { formatDateIndo } from '@/lib/utils';
@@ -23,13 +23,13 @@ import {
     IconStack2,
 } from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
-import ToolsFilterModal from '@/Components/ToolsFilterModal';
-import ShowFilter from '@/Components/ShowFilter';
+import ToolsFilterModal from '@/components/ToolsFilterModal';
+import ShowFilter from '@/components/ShowFilter';
 import { toast } from 'sonner';
-import EmptyState from '@/Components/EmptyState';
-import StockOpnameDetailModal from '@/Components/StockOpnameDetailModal';
-import ToolStatusBadge from '@/Components/ToolStatusBadge';
-import { Label } from '@/Components/ui/label';
+import EmptyState from '@/components/EmptyState';
+import StockOpnameDetailModal from '@/components/StockOpnameDetailModal';
+import ToolStatusBadge from '@/components/ToolStatusBadge';
+import { Label } from '@/components/ui/label';
 
 export default function Index(props) {
     const defaultParams = {

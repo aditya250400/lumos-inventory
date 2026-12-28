@@ -1,4 +1,4 @@
-import { Button } from '@/Components/ui/button';
+import { Button } from '@/components/ui/button';
 import { IconLayoutGrid, IconTable } from '@tabler/icons-react';
 
 export default function ViewSwitcher({ value, onChange }) {

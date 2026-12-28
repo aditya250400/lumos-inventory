@@ -1,4 +1,4 @@
-import HeaderTitle from '@/Components/HeaderTitle';
+import HeaderTitle from '@/components/HeaderTitle';
 import AppLayout from '@/Layouts/AppLayout';
 import { IconUser } from '@tabler/icons-react';
 import UpdatePasswordForm from './Partials/UpdatePasswordForm';
